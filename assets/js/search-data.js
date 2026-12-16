@@ -11,7 +11,7 @@ ninja.data = [{
     },
   },{id: "nav-projects",
           title: "Projects",
-          description: "From research ideas to interactive prototypes in AI products, agent systems, and data visualization.",
+          description: "",
           section: "Navigation",
           handler: () => {
             window.location.href = "/projects/";
@@ -23,8 +23,8 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/cv/";
           },
-        },{id: "nav-welcome-to-yifei-log",
-          title: "👋 Welcome to Yifei’Log",
+        },{id: "nav-yifei-s-log",
+          title: "Yifei’s Log",
           description: "Hi, this is Yifei. I’m documenting my learning and research notes in this blog.",
           section: "Navigation",
           handler: () => {
