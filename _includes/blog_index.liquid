@@ -4,10 +4,11 @@
   {% assign indexed_posts = site.posts | where: 'sophie_translation', true %}
 {% endif %}
 
+<h2 class="index-heading">Notebooks</h2>
 <div class="blog-index-list" aria-label="Blog posts">
   <a class="blog-index-entry blog-index-series" href="{{ '/blog/cs336/lecture-1/' | relative_url }}">
-    <h2>{{ site.data.cs336.title }}</h2>
-    <p class="blog-index-summary">{{ site.data.cs336.description }}</p>
+    <h3><i aria-hidden="true" class="fa-solid fa-layer-group"></i>{{ site.data.cs336.title }}</h3>
+    <p class="blog-index-summary">Lecture notes and assignments on building language models from scratch.</p>
     <p class="blog-index-meta">
       {% assign cs336_legacy_paths = site.data.cs336.view_count_legacy_paths | join: '|' %}
       {% assign cs336_legacy_lookup = cs336_legacy_paths | prepend: '|' | append: '|' %}
@@ -30,46 +31,22 @@
       >
       {% assign cs336_tags = site.data.cs336.tags | slice: 0, 3 %}
       {% for tag in cs336_tags %}
-        &nbsp;&middot;&nbsp;<span class="blog-index-tag">#{{ tag }}</span>
+        <span class="blog-index-tag">#{{ tag }}</span>
       {% endfor %}
     </p>
   </a>
 
-  <a class="blog-index-entry blog-index-series" href="{{ site.data.cs231n.home_path | relative_url }}">
-    <h2>{{ site.data.cs231n.title }}</h2>
-    <p class="blog-index-summary">{{ site.data.cs231n.description }}</p>
-    <p class="blog-index-meta">
-      <span data-goatcounter-path="{{ site.data.cs231n.view_count_path }}"
-        ><i class="fa-regular fa-eye" aria-hidden="true"></i> <span class="unified-goatcounter-count">--</span> views</span
-      >
-      {% assign cs231n_tags = site.data.cs231n.tags | slice: 0, 3 %}
-      {% for tag in cs231n_tags %}
-        &nbsp;&middot;&nbsp;<span class="blog-index-tag">#{{ tag }}</span>
-      {% endfor %}
-    </p>
-  </a>
-
-  <a class="blog-index-entry blog-index-series" href="{{ site.data.writing_lab.home_path | relative_url }}">
-    <h2>{{ site.data.writing_lab.title }}</h2>
-    <p class="blog-index-summary">{{ site.data.writing_lab.description }}</p>
-    <p class="blog-index-meta">
-      <span data-goatcounter-path="{{ site.data.writing_lab.view_count_path }}"
-        ><i class="fa-regular fa-eye" aria-hidden="true"></i> <span class="unified-goatcounter-count">--</span> views</span
-      >
-      {% assign writing_lab_tags = site.data.writing_lab.tags | slice: 0, 3 %}
-      {% for tag in writing_lab_tags %}
-        &nbsp;&middot;&nbsp;<span class="blog-index-tag">#{{ tag }}</span>
-      {% endfor %}
-    </p>
-  </a>
-
+  <h2 class="index-heading">Articles</h2>
   {% if indexed_posts.size > 0 %}
     {% for post in indexed_posts %}
       {% assign view_count_path = post.view_count_path | default: post.url %}
       <article class="blog-index-entry">
-        <h2>
+        {% if post.illustration %}
+          <img class="article-art" src="{{ post.illustration | relative_url }}" alt="">
+        {% endif %}
+        <h3>
           <a class="blog-index-title" href="{{ post.url | relative_url }}">{{ post.title }}</a>
-        </h2>
+        </h3>
         {% if post.description %}
           <p class="blog-index-summary">{{ post.description }}</p>
         {% endif %}

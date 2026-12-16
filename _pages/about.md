@@ -2,7 +2,7 @@
 layout: about
 title: About
 permalink: /
-subtitle: Undergraduate Student @ Beijing Institute of Technology
+subtitle: Computer Science and Technology
 nav_order: 1
 
 profile:
@@ -10,9 +10,6 @@ profile:
   image: sophie/profile.jpg
   image_circular: true
   social_icons: true
-  more_info: >
-    <p><strong>Computer Science and Technology</strong></p>
-    <p>Beijing Institute of Technology</p>
 
 selected_papers: false
 social: false
@@ -25,10 +22,10 @@ latest_posts:
 ---
 
 <div class="home-about">
-  <p class="home-greeting">Hi, I am Yifei Wang (王艺霏). Feel free to call me Sophie.</p>
+  <p class="home-greeting">Hi, I’m Yifei Wang (王艺霏). You can call me Sophie.</p>
 
   <p>
-    I am an undergraduate student in the Xu Teli Honors Program at
+    I’m an undergraduate in the Xu Teli Honors Program at
     <a class="affiliation-link" href="https://www.bit.edu.cn/">
       <img
         class="affiliation-icon affiliation-icon--seal"
@@ -36,10 +33,7 @@ latest_posts:
         alt=""
         aria-hidden="true"
       >Beijing Institute of Technology</a
-    >, majoring in Computer Science and Technology.
-    My current interests center on
-    <strong>reinforcement learning with long-term memory, self-evolving models and self-improvement, multimodal foundation models, and model interpretability</strong>.
-    I am particularly interested in how agents can learn from memory, improve through recursive feedback, and evolve over long-horizon interactions.
+    >. I study <strong>LLM and agent safety</strong> and <strong>agent memory</strong>, with a focus on how agents can stay reliable over long interactions.
   </p>
 
   <details class="beliefs">
@@ -61,32 +55,42 @@ latest_posts:
 </details>
 
   <p>
-    I enjoy thoughtful input and usually get back to you. <a href="mailto:3441606266@qq.com">Connect with me!</a>
+    I’m always happy to discuss research ideas and opportunities to collaborate.
   </p>
 
-  <p>
-    I welcome conversations about research collaborations and future opportunities. More background:
-    <a href="{{ '/assets/pdf/wang-yifei-cv-en.pdf' | relative_url }}">English CV</a> /
-    <a href="{{ '/assets/pdf/wang-yifei-cv.pdf' | relative_url }}">中文简历</a>.
+  <p class="intro-links">
+    <a href="mailto:3441606266@qq.com"><i class="fa-regular fa-envelope" aria-hidden="true"></i> Get in touch</a>
+    <a href="{{ '/assets/pdf/wang-yifei-cv-en.pdf' | relative_url }}">English CV</a>
+    <a href="{{ '/assets/pdf/wang-yifei-cv.pdf' | relative_url }}">中文简历</a>
   </p>
 
-  <h2>Research Interests</h2>
-
-  <ul class="research-list">
-    <li>Reinforcement learning with long-term memory for adaptive agents</li>
-    <li>Self-evolving models, recursive learning, and self-improvement</li>
-    <li>Multimodal foundation models and agentic systems</li>
-    <li>Model interpretability and brain–model semantic alignment</li>
-  </ul>
-
-  <h2>Research & Experience</h2>
+  <h2 id="research">Research & Experience</h2>
 
   <div class="home-timeline">
+    <div class="timeline-entry">
+      <div class="timeline-aside">
+        <time>July 2026 — Oct 2026</time>
+        <a href="{{ '/projects/taps/assets/cover.png' | relative_url }}" aria-label="View the full TAPS comparison diagram">
+          <img src="{{ '/projects/taps/assets/cover.png' | relative_url }}" alt="Abstention training, selective answering, and TAPS compared">
+        </a>
+      </div>
+      <div>
+        <h3>TAPS | Strong yet Controllable LLM Abstention</h3>
+        <p class="paper-authors">Junwei Zhang, <strong>Yifei Wang</strong>, Wanli Yang, Hexiang Tan, Rui Tang, Xin Chen, Jingang Wang, Du Su, Fei Sun</p>
+        <p>TAPS trains a model to answer accurately, then uses a confidence threshold to decide when to abstain.</p>
+        <p class="timeline-meta">
+          ICLR 2027 under review |
+          <a href="https://arxiv.org/abs/2610.16318">arXiv</a> |
+          <a href="{{ '/projects/taps/' | relative_url }}">Project</a>
+        </p>
+      </div>
+    </div>
+
     <div class="timeline-entry">
       <time>Apr 2026 — Jun 2026</time>
       <div>
         <h3>
-          Product Solutions Intern ·
+          Product Solutions Intern |
           <a class="affiliation-link affiliation-link--bytedance" href="https://docs.volcengine.com/docs/82379/?lang=zh">
             <svg class="affiliation-icon affiliation-icon--bytedance" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M14.944 18.587l-1.704-.445V10.01l1.824-.462c1-.254 1.84-.461 1.88-.453.032 0 .056 2.235.056 4.972v4.973l-.176-.008c-.104 0-.952-.207-1.88-.446z" fill="#00c8d2"/>
@@ -97,26 +101,35 @@ latest_posts:
             ByteDance Volcano Ark
           </a>
         </h3>
-        <p class="timeline-meta">AI Products & MaaS Solutions · Beijing</p>
+        <p class="timeline-meta">AI Products & MaaS Solutions | Beijing</p>
         <p>Connected foundation-model capabilities with enterprise scenarios and practical product delivery paths.</p>
       </div>
     </div>
 
     <div class="timeline-entry">
-      <time>Dec 2025 — May 2026</time>
+      <div class="timeline-aside">
+        <time>Dec 2025 — May 2026</time>
+        <a href="{{ '/assets/img/sophie/threader-method.png' | relative_url }}" aria-label="View the full Threader architecture diagram">
+          <img src="{{ '/assets/img/sophie/threader-method.png' | relative_url }}" alt="Threader segments conversations by topic and retrieves relevant turns" loading="lazy">
+        </a>
+      </div>
       <div>
-        <h3>Threader · Long-term Memory for Conversational Agents</h3>
-        <p class="timeline-meta">Research collaboration with Tsinghua University · Co-author · NeurIPS 2026 under review</p>
-        <p>Co-developed a lossless long-term memory framework using topic segmentation, multi-view encoding, and multi-signal retrieval.</p>
+        <h3>Threader | Long-term Memory for Conversational Agents</h3>
+        <p class="paper-authors">Donghua Cai, Yongheng Deng, <strong>Yifei Wang</strong>, Zijun Shen, Ju Ren</p>
+        <p>Threader preserves the original conversation and retrieves relevant turns by topic instead of rewriting them into summaries.</p>
+        <p class="timeline-meta">
+          ICLR 2027 under review |
+          <a href="https://arxiv.org/abs/2609.33226">arXiv</a>
+        </p>
       </div>
     </div>
 
     <div class="timeline-entry">
       <time>Sep 2025 — May 2026</time>
       <div>
-        <h3>SAIL · Brain–Model Semantic Alignment</h3>
-        <p class="timeline-meta">Beijing Institute of Technology · Co-author · NeurIPS 2026 under review</p>
+        <h3>SAIL | Brain–Model Semantic Alignment</h3>
         <p>Studied interpretable multimodal representations by aligning sparse model features with fMRI signals from the human visual cortex.</p>
+        <p class="timeline-meta">ICLR 2027 under review</p>
       </div>
     </div>
 
@@ -125,16 +138,9 @@ latest_posts:
   <h2>Selected Highlights</h2>
 
   <ul class="plain-highlights">
-    <li><strong>Best Software & Gold Medal</strong> at the 2025 iGEM Competition.</li>
+    <li><strong>Best Software &amp; Gold Medal</strong> at the <a href="https://2025.igem.wiki/bit-china/">2025 iGEM Competition</a>.</li>
     <li><strong>Beijing First Prize</strong> in the China Undergraduate Mathematical Contest in Modeling.</li>
   </ul>
-
-  <h2>Projects</h2>
-
-  <p>
-    Beyond research, I build interactive systems for gamified reading, structured video understanding, multi-agent shopping,
-    and biological data visualization. See the <a href="{{ '/projects/' | relative_url }}">Projects & Demos</a> page for working videos and links.
-  </p>
 
   <h2 id="latest-posts">Latest Posts</h2>
 

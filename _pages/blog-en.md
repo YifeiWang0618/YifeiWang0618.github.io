@@ -1,8 +1,8 @@
 ---
 layout: page
 permalink: /blog/en/
-title: "👋 Welcome to Yifei’Log"
-browser_title: "Yifei'Log｜Yifei Wang"
+title: "Yifei’s Log"
+browser_title: "Yifei’s Log｜Yifei Wang"
 description: Hi, this is Yifei. I’m documenting my learning and research notes in this blog.
 lang: en
 translation_url: /blog/

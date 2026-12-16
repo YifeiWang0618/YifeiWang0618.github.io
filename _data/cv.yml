@@ -42,7 +42,7 @@ cv:
         location: Beijing, China
         start_date: 2025-12
         end_date: 2026-05
-        summary: Threader — a lossless long-term memory framework for conversational agents (NeurIPS 2026 under review).
+        summary: Threader — a lossless long-term memory framework for conversational agents (ICLR 2027 under review).
         highlights:
           - Co-developed Threader to address information loss, latency, and cost in compression-based memory systems.
           - Introduced a topic-segmentation, multi-view encoding, and multi-signal retrieval pipeline that preserves complete conversations while improving efficiency and reducing token cost.
@@ -53,7 +53,7 @@ cv:
         location: Beijing, China
         start_date: 2025-09
         end_date: 2026-05
-        summary: SAIL — sparse-autoencoder-based brain–model semantic alignment (NeurIPS 2026 under review).
+        summary: SAIL — sparse-autoencoder-based brain–model semantic alignment (ICLR 2027 under review).
         highlights:
           - Co-developed a sparse autoencoder framework for interpreting representations inside multimodal foundation models.
           - Disentangled high-dimensional visual features into monosemantic concepts and aligned them with fMRI signals from the human visual cortex.

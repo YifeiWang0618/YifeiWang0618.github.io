@@ -12,10 +12,48 @@
   }
 }
 
+html[data-theme="dark"] :is(.home-page, .blog-index-page, .projects-page, .cv-page) .post {
+  --global-link-color: #b7adff;
+  --global-link-hover-color: #d5ceff;
+  --global-theme-color: var(--global-link-color);
+  --global-hover-color: var(--global-link-hover-color);
+}
+
+.home-page .post > .post-header {
+  margin-bottom: 1.7rem;
+
+  .post-title {
+    margin-bottom: 0.25rem;
+    font-size: clamp(2.7rem, 5vw, 3.6rem);
+    line-height: 1.1;
+  }
+
+  .desc {
+    font: 500 0.95rem/1.5 Poppins, sans-serif;
+    color: var(--global-link-color);
+  }
+}
+
 .profile {
   width: min(31%, 260px);
-  margin: 0.35rem 0 2rem 3.5rem !important;
+  margin: 1rem 0 2rem 3.5rem !important;
   text-align: center;
+
+  figure {
+    position: relative;
+    margin: 0 auto 1.6rem;
+    max-width: 94%;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: -0.45rem;
+      border: 1px solid color-mix(in srgb, var(--global-theme-color) 35%, transparent);
+      border-radius: 50%;
+      transform: rotate(-18deg) scale(1.06, 0.99);
+      pointer-events: none;
+    }
+  }
 
   img {
     width: 100%;
@@ -171,13 +209,6 @@
   }
 }
 
-.profile-contact-note {
-  margin: 0.65rem 0 0;
-  color: var(--global-text-color-light);
-  font-size: 0.72rem;
-  line-height: 1.45;
-}
-
 .home-about {
   font-family: Georgia, "Times New Roman", serif;
   font-size: 1.02rem;
@@ -187,11 +218,30 @@
     margin-bottom: 1.25rem;
   }
 
+  > p:not(.intro-links) {
+    font-family: inherit;
+    font-weight: 400;
+
+    strong {
+      font-family: inherit;
+    }
+  }
+
   h2 {
-    margin: 3.15rem 0 1rem;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    font-size: 1.55rem;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin: 3.2rem 0 1.1rem;
+    font: 700 clamp(1.5rem, 3vw, 1.85rem)/1.2 "Site Optima", Optima, Georgia, serif;
     letter-spacing: -0.02em;
+
+    &::before {
+      content: "";
+      width: 0.82em;
+      height: 0.82em;
+      background: var(--global-link-color);
+      mask: url("../img/cursor-lilac.svg") center / contain no-repeat;
+    }
   }
 
   a {
@@ -200,8 +250,26 @@
   }
 
   .home-greeting {
-    margin-bottom: 1.4rem;
-    font-size: 1.08rem;
+    margin-bottom: 0.85rem;
+    font-size: 1.18rem;
+  }
+
+  .intro-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.8rem 1.25rem;
+    font: 500 0.9rem/1.5 Poppins, sans-serif;
+
+    a:first-child {
+      padding: 0.5rem 0.9rem;
+      border-radius: 0.5rem;
+      background: color-mix(in srgb, var(--global-link-color) 10%, transparent);
+    }
+
+    i {
+      margin-right: 0.25rem;
+    }
   }
 
   strong {
@@ -209,24 +277,46 @@
   }
 }
 
-// Match long-form body copy on Projects and CV to the About page.
-.projects-page {
-  .post > .post-header .post-title {
-    font-weight: 700;
+:is(.projects-page, .cv-page, .blog-index-page) .post > .post-header {
+  margin-bottom: 2rem;
+
+  .post-title {
+    font: 700 clamp(2.3rem, 5vw, 3.2rem)/1.15 "Site Optima", Optima, Georgia, serif;
   }
 
+  .post-description {
+    color: var(--global-text-color-light);
+    font: 400 1rem/1.65 Georgia, serif;
+  }
+}
+
+.index-heading, .research-projects h2, .demo-section-title, .cv-page .cv .card-title {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font: 700 1.55rem/1.3 "Site Optima", Optima, Georgia, serif;
+
+  &::before {
+    content: "";
+    width: 0.8em;
+    height: 0.8em;
+    flex-shrink: 0;
+    background: var(--global-theme-color);
+    mask: url("../img/cursor-lilac.svg") center / contain no-repeat;
+  }
+}
+
+.projects-page {
   .post-description,
   .demo-intro,
   .demo-list {
     font-family: Georgia, "Times New Roman", serif;
   }
 
-  .demo-list h1,
-  .demo-list h2,
-  .demo-list h3,
-  .demo-list h4,
-  .demo-list h5,
-  .demo-list h6,
+  .demo-copy :is(h2, p, li) {
+    font-family: Georgia, serif;
+  }
+
   .demo-index,
   .tech-row,
   .project-links,
@@ -236,21 +326,56 @@
 }
 
 .cv-page {
-  .post > .post-header .post-title {
-    font-weight: 700;
+  .cv :is(p, li, td, h6) {
+    font-family: Georgia, serif;
+    line-height: 1.6;
   }
 
-  .post-description,
-  .cv {
-    font-family: Georgia, "Times New Roman", serif;
+  .cv .title {
+    font-size: 1.13rem;
   }
 
-  .cv h1,
-  .cv h2,
-  .cv h3,
-  .cv h4,
-  .cv h5,
-  .cv h6,
+  .cv .list-group-item {
+    padding: 1.2rem 0;
+    background: transparent;
+    border-color: var(--global-divider-color);
+  }
+
+  .cv .row:has(.date-column) {
+    display: grid;
+    margin: 0;
+    gap: 0.5rem;
+
+    @media (min-width: 768px) {
+      grid-template-columns: 9rem minmax(0, 1fr);
+    }
+
+    > div {
+      padding: 0;
+      max-width: none;
+    }
+
+    h6 { margin-left: 0 !important; }
+    .items { padding-left: 1.2rem; }
+  }
+
+  .cv .date-column {
+    .badge {
+      background: transparent !important;
+      box-shadow: none;
+      padding: 0;
+      font-size: 0.875rem;
+      color: var(--global-theme-color) !important;
+      text-transform: none !important;
+    }
+
+    .location {
+      text-align: left;
+      font-size: 0.875rem;
+      margin-bottom: 0;
+    }
+  }
+
   .cv-downloads,
   .badge {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -315,41 +440,111 @@
   }
 }
 
+.home-about #research {
+  clear: both;
+  scroll-margin-top: 5rem;
+}
+
+.home-about .plain-highlights {
+  list-style: none;
+  padding: 0;
+  border-top: 1px solid var(--global-divider-color);
+
+  li {
+    margin: 0;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--global-divider-color);
+  }
+}
+
 .home-timeline {
   border-top: 1px solid var(--global-divider-color);
 }
 
+.timeline-aside a {
+  display: block;
+  margin-top: 0.8rem;
+  padding: 0.55rem;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 0.55rem;
+  background: white;
+
+  &:is(:hover, :focus-visible) {
+    border-color: var(--global-theme-color);
+  }
+
+  img {
+    display: block;
+    width: 100%;
+  }
+}
+
 .timeline-entry {
   display: grid;
-  grid-template-columns: 145px minmax(0, 1fr);
-  gap: 1.3rem;
-  padding: 1.15rem 0;
+  grid-template-columns: 30% minmax(0, 1fr);
+  gap: clamp(1.25rem, 3vw, 2.25rem);
+  padding: 1.65rem 0;
   border-bottom: 1px solid var(--global-divider-color);
 
   time {
+    display: block;
     padding-top: 0.12rem;
     color: var(--global-text-color-light);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    font-size: 0.76rem;
-    font-weight: 600;
+    font-size: 0.875rem;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
   }
 
   h3 {
     margin: 0 0 0.25rem;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    font-size: 0.98rem;
+    font-family: inherit;
+    font-size: 1.12rem;
+    font-weight: 600;
     line-height: 1.45;
   }
 
-  p {
-    margin-bottom: 0.35rem;
-    font-size: 0.9rem;
-    line-height: 1.62;
+  div > p {
+    margin: 0.5rem 0 0;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .paper-authors,
+  .timeline-meta {
+    color: var(--global-text-color-light);
+    font-size: 0.925rem;
+  }
+
+  .paper-authors strong {
+    white-space: nowrap;
+    text-decoration: underline;
+    text-underline-offset: 0.16em;
+  }
+
+  .timeline-meta a {
+    font-weight: 600;
   }
 
   .timeline-meta {
-    color: var(--global-theme-color);
-    font-size: 0.82rem;
+    font: 400 0.875rem/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+}
+
+@media (max-width: 767px) {
+  .timeline-entry {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  .timeline-aside {
+    display: contents;
+  }
+
+  .timeline-aside a {
+    order: 1;
+    max-width: 28rem;
+    margin-top: 0.35rem;
   }
 }
 
@@ -819,15 +1014,64 @@
   gap: 2rem;
 }
 
+.research-projects {
+  margin-bottom: 2.5rem;
+}
+
+.research-projects h2, .demo-section-title {
+  margin-bottom: 1.2rem;
+}
+
+.taps-project-card {
+  display: grid;
+  align-items: center;
+  background: color-mix(in srgb, var(--global-theme-color) 5%, var(--global-card-bg-color));
+  border: 1px solid var(--global-divider-color);
+  border-radius: 0.85rem;
+  overflow: hidden;
+  text-decoration: none !important;
+
+  @media (min-width: 650px) {
+    grid-template-columns: 48% 1fr;
+  }
+
+  &:hover { border-color: var(--global-theme-color); }
+
+  img {
+    width: 100%;
+    height: 100%;
+    padding: 1rem;
+    object-fit: contain;
+    background: white;
+  }
+}
+
+.taps-project-card-copy {
+  display: grid;
+  gap: 0.55rem;
+  padding: clamp(1.2rem, 3vw, 2rem);
+  color: var(--global-text-color);
+  font: 400 1rem/1.55 Georgia, serif;
+
+  strong { font-size: 1.65rem; }
+
+  .project-visit {
+    color: var(--global-theme-color);
+    font: 600 0.9rem/1.5 system-ui, sans-serif;
+  }
+}
+
 .demo-card {
   display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
   gap: 2rem;
   padding: clamp(1.25rem, 3vw, 2rem);
   background: var(--global-card-bg-color);
   border: 1px solid var(--global-divider-color);
-  border-radius: 1.25rem;
-  box-shadow: 0 12px 34px rgba(23, 18, 51, 0.06);
+  border-radius: 0.85rem;
+
+  details { margin-bottom: 1rem; }
+  summary { color: var(--global-theme-color); cursor: pointer; }
 
   h2 {
     margin-bottom: 1rem;
@@ -838,8 +1082,9 @@
       display: block;
       margin-top: 0.35rem;
       color: var(--global-text-color-light);
-      font-size: 0.76rem;
-      font-weight: 500;
+      font-size: 1rem;
+      font-style: italic;
+      font-weight: 400;
       letter-spacing: 0.02em;
     }
   }
@@ -847,8 +1092,8 @@
   p,
   li {
     color: var(--global-text-color-light);
-    font-size: 0.88rem;
-    line-height: 1.72;
+    font-size: 1rem;
+    line-height: 1.6;
   }
 
   ul {
@@ -866,7 +1111,7 @@
     width: 100%;
     background: #08080b;
     border-radius: 0.8rem;
-    box-shadow: 0 14px 36px rgba(12, 10, 24, 0.22);
+    box-shadow: 0 4px 15px rgba(12, 10, 24, 0.1);
   }
 }
 
@@ -959,8 +1204,12 @@
 
   .profile {
     float: none !important;
-    width: min(68%, 220px);
-    margin: 0 auto 2.5rem !important;
+    width: min(65%, 210px);
+    margin: 0 auto 1.45rem !important;
+
+    figure {
+      width: 76%;
+    }
 
     img {
       aspect-ratio: 1;
@@ -968,17 +1217,21 @@
     }
   }
 
+  .home-page .post > .post-header {
+    text-align: center;
+  }
+
   .home-about {
     font-size: 0.98rem;
+
+    .intro-links {
+      gap: 0.75rem;
+      font-size: 0.875rem;
+    }
 
     h2 {
       margin-top: 2.6rem;
     }
-  }
-
-  .timeline-entry {
-    grid-template-columns: 1fr;
-    gap: 0.45rem;
   }
 
   .latest-placeholder > div {
@@ -1028,13 +1281,15 @@
 .cv-downloads {
   display: inline-flex;
   gap: 0.45rem;
-  margin-left: 1rem;
-  font-size: 0.8rem;
+  margin: 0.5rem 0 0 1rem;
+  letter-spacing: normal;
+  font-size: 0.9rem;
   font-weight: 600;
 }
 
 .cv-download-link {
-  padding: 0.38rem 0.62rem;
+  padding: 0.55rem 0.75rem;
+  background: color-mix(in srgb, var(--global-theme-color) 8%, transparent);
   border: 1px solid var(--global-divider-color);
   border-radius: 999px;
   white-space: nowrap;
@@ -1214,5 +1469,41 @@
 
   .home-about .beliefs[open] .beliefs-content {
     animation: none;
+  }
+}
+
+// Long-form body copy. Headings and interface labels intentionally retain
+// their existing typography.
+@font-face {
+  font-family: "Site Optima";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: local("Optima Bold"), local("Optima-Bold");
+}
+
+.home-page .post > .post-header .post-title .font-weight-bold {
+  font-family: "Site Optima", Optima, "Palatino Linotype", serif;
+  font-weight: 700 !important;
+}
+
+[role="main"] {
+  p,
+  blockquote,
+  dd,
+  td,
+  figcaption,
+  article li,
+  .home-about li,
+  .cv li,
+  #markdown-content li,
+  .cs336-content li {
+    font-family: Spectral, Georgia, "Times New Roman", serif;
+
+    strong,
+    b {
+      font-family: "Site Optima", Optima, "Palatino Linotype", serif;
+      font-weight: 700;
+    }
   }
 }

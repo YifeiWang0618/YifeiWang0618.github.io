@@ -2,6 +2,97 @@
 layout: default
 ---
 <div class="post">
+  {% if page.profile %}
+    <div class="profile float-{% if page.profile.align == 'left' %}left{% else %}right{% endif %}">
+      {% if page.profile.image %}
+        {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
+        {% if page.profile.image_circular %}
+          {% assign profile_image_class = 'img-fluid z-depth-1 rounded-circle' %}
+        {% else %}
+          {% assign profile_image_class = 'img-fluid z-depth-1
+    rounded' %}
+        {% endif %}
+        {% capture sizes %}(min-width: {{ site.max_width }}) {{ site.max_width | minus: 30 | times: 0.3}}px, (min-width: 576px)
+    30vw, 150px{% endcapture %}
+        {%
+          include figure.liquid loading="eager" path=profile_image_path class=profile_image_class sizes=sizes alt=site.last_name
+          cache_bust=true
+        %}
+      {% endif %}
+      {% if page.profile.more_info %}
+        <div class="more-info">{{ page.profile.more_info }}</div>
+      {% endif %}
+      {% if page.profile.social_icons %}
+        <div class="profile-social-icons" aria-label="Contact and academic profiles">
+          <div class="profile-contact">
+            <button
+              id="profile-email-button"
+              class="profile-icon-button"
+              type="button"
+              title="Email"
+              aria-label="Show email addresses"
+              aria-expanded="false"
+              aria-controls="profile-email-popover"
+            >
+              <i class="fa-solid fa-envelope"></i>
+            </button>
+            <div
+              id="profile-email-popover"
+              class="profile-contact-popover email-options"
+              role="dialog"
+              aria-label="Email addresses"
+              hidden
+            >
+              {% for email in site.data.socials.emails %}
+                <a href="mailto:{{ email.address }}">
+                  <span>{{ email.label }}</span>
+                  <small>{{ email.address }}</small>
+                </a>
+              {% endfor %}
+            </div>
+          </div>
+          {% if site.data.socials.x_url %}
+            <a href="{{ site.data.socials.x_url }}" title="X" aria-label="X" target="_blank" rel="noopener noreferrer">
+              <i class="fa-brands fa-x-twitter"></i>
+            </a>
+          {% else %}
+            <span class="is-pending" title="X profile link coming soon" aria-label="X profile link coming soon">
+              <i class="fa-brands fa-x-twitter"></i>
+            </span>
+          {% endif %}
+          {% if site.data.socials.github_username %}
+            <a
+              class="github-contact"
+              href="https://github.com/{{ site.data.socials.github_username }}"
+              title="GitHub"
+              aria-label="GitHub"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <i class="fa-brands fa-github"></i>
+              <span>{{ site.data.socials.github_username }}</span>
+            </a>
+          {% endif %}
+          {% if site.data.socials.google_scholar_url %}
+            <a
+              href="{{ site.data.socials.google_scholar_url }}"
+              title="Google Scholar"
+              aria-label="Google Scholar"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <i class="ai ai-google-scholar"></i>
+            </a>
+          {% else %}
+            <span class="is-pending" title="Google Scholar profile link coming soon" aria-label="Google Scholar profile link coming soon">
+              <i class="ai ai-google-scholar"></i>
+            </span>
+          {% endif %}
+        </div>
+      {% endif %}
+    </div>
+  {% endif %}
+
   <header class="post-header">
     <h1 class="post-title">
       {% if site.title == 'blank' %}
@@ -16,100 +107,7 @@ layout: default
     </h1>
     <p class="desc">{{ page.subtitle }}</p>
   </header>
-
   <article>
-    {% if page.profile %}
-      <div class="profile float-{% if page.profile.align == 'left' %}left{% else %}right{% endif %}">
-        {% if page.profile.image %}
-          {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
-          {% if page.profile.image_circular %}
-            {% assign profile_image_class = 'img-fluid z-depth-1 rounded-circle' %}
-          {% else %}
-            {% assign profile_image_class = 'img-fluid z-depth-1
-      rounded' %}
-          {% endif %}
-          {% capture sizes %}(min-width: {{ site.max_width }}) {{ site.max_width | minus: 30 | times: 0.3}}px, (min-width: 576px)
-      30vw, 95vw"{% endcapture %}
-          {%
-            include figure.liquid loading="eager" path=profile_image_path class=profile_image_class sizes=sizes alt=page.profile.image
-            cache_bust=true
-          %}
-        {% endif %}
-        {% if page.profile.more_info %}
-          <div class="more-info">{{ page.profile.more_info }}</div>
-        {% endif %}
-        {% if page.profile.social_icons %}
-          <div class="profile-social-icons" aria-label="Contact and academic profiles">
-            <div class="profile-contact">
-              <button
-                id="profile-email-button"
-                class="profile-icon-button"
-                type="button"
-                title="Email"
-                aria-label="Show email addresses"
-                aria-expanded="false"
-                aria-controls="profile-email-popover"
-              >
-                <i class="fa-solid fa-envelope"></i>
-              </button>
-              <div
-                id="profile-email-popover"
-                class="profile-contact-popover email-options"
-                role="dialog"
-                aria-label="Email addresses"
-                hidden
-              >
-                {% for email in site.data.socials.emails %}
-                  <a href="mailto:{{ email.address }}">
-                    <span>{{ email.label }}</span>
-                    <small>{{ email.address }}</small>
-                  </a>
-                {% endfor %}
-              </div>
-            </div>
-            {% if site.data.socials.x_url %}
-              <a href="{{ site.data.socials.x_url }}" title="X" aria-label="X" target="_blank" rel="noopener noreferrer">
-                <i class="fa-brands fa-x-twitter"></i>
-              </a>
-            {% else %}
-              <span class="is-pending" title="X profile link coming soon" aria-label="X profile link coming soon">
-                <i class="fa-brands fa-x-twitter"></i>
-              </span>
-            {% endif %}
-            {% if site.data.socials.github_username %}
-              <a
-                class="github-contact"
-                href="https://github.com/{{ site.data.socials.github_username }}"
-                title="GitHub"
-                aria-label="GitHub"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <i class="fa-brands fa-github"></i>
-                <span>{{ site.data.socials.github_username }}</span>
-              </a>
-            {% endif %}
-            {% if site.data.socials.google_scholar_url %}
-              <a
-                href="{{ site.data.socials.google_scholar_url }}"
-                title="Google Scholar"
-                aria-label="Google Scholar"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <i class="ai ai-google-scholar"></i>
-              </a>
-            {% else %}
-              <span class="is-pending" title="Google Scholar profile link coming soon" aria-label="Google Scholar profile link coming soon">
-                <i class="ai ai-google-scholar"></i>
-              </span>
-            {% endif %}
-          </div>
-          <p class="profile-contact-note">The best way to reach me is via email.</p>
-        {% endif %}
-      </div>
-    {% endif %}
-
     <div class="clearfix">{{ content }}</div>
 
     <!-- News -->
