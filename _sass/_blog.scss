@@ -26,7 +26,9 @@
 
   h3 {
     margin: 0;
-    font: bold 1.35rem/1.35 Georgia, serif;
+    font:
+      bold 1.35rem/1.35 Georgia,
+      serif;
     color: var(--global-text-color);
 
     i {
@@ -35,12 +37,17 @@
       font-size: 1rem;
     }
 
-    a { color: inherit; }
+    a {
+      color: inherit;
+    }
   }
 
-  &:hover, &:focus-within {
+  &:hover,
+  &:focus-within {
     border-color: var(--global-theme-color);
-    h3 { color: var(--global-theme-color); }
+    h3 {
+      color: var(--global-theme-color);
+    }
   }
 }
 

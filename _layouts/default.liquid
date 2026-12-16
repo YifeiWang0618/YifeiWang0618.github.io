@@ -12,7 +12,12 @@
 {% if page.url == '/cv/' %}{% assign is_cv_page = true %}{% endif %}
 {% assign is_home_page = false %}
 {% if page.url == '/' %}{% assign is_home_page = true %}{% endif %}
-<html lang="{{ page.lang | default: site.lang }}"{% if is_cs336_page %} class="cs336-page"{% endif %}>
+<html
+  lang="{{ page.lang | default: site.lang }}"
+  {% if is_cs336_page %}
+    class="cs336-page"
+  {% endif %}
+>
   <!-- Head -->
   <head>
     {% if page.redirect %}

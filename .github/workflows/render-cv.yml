@@ -27,7 +27,8 @@ jobs:
           pip install -r requirements.txt
       - name: RenderCV
         run: |
-          cv_file=$(find _data  -maxdepth 1 -type f \( -name "cv.yaml" -o -name "cv.yml" \))
+          python _scripts/render_cv_input.py
+          cv_file=_data/rendercv_input.yml
           if [ -z "$cv_file" ]; then
             echo "No cv.yml file found!"
             exit 1
@@ -43,6 +44,7 @@ jobs:
             exit 1
           fi
           rendercv render $cv_file --settings $settings
+          rm _data/rendercv_input.yml
           rm assets/rendercv/rendercv_output/*.typ
       - name: Upload rendercv_output as an artifact
         uses: actions/upload-artifact@v4

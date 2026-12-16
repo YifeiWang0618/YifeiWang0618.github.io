@@ -105,9 +105,12 @@ window.MathJax = {
 
     const onCopied = () => showToast(math);
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(tex).then(onCopied).catch(() => {
-        if (copyFallback(tex)) onCopied();
-      });
+      navigator.clipboard
+        .writeText(tex)
+        .then(onCopied)
+        .catch(() => {
+          if (copyFallback(tex)) onCopied();
+        });
     } else if (copyFallback(tex)) {
       onCopied();
     }

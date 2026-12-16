@@ -67,7 +67,7 @@ html[data-theme="dark"] body.home-page::before,
 html[data-theme="dark"] body.blog-index-page::before,
 html[data-theme="dark"] body.projects-page::before,
 html[data-theme="dark"] body.cv-page::before {
-  width: 2.8px;//星星大小
+  width: 2.8px; //星星大小
   height: 2.8px;
   filter: drop-shadow(0 0 4px rgba(255, 253, 248, 0.72));
   box-shadow:
