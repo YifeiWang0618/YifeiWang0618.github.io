@@ -9,31 +9,31 @@
 \geometry{left=1.4cm, top=.8cm, right=1.4cm, bottom=1.8cm, footskip=.5cm}
 
 % Visual style
-\colorlet{awesome}{awesome-orange}
+\definecolor{awesome}{HTML}{CC7C5E}
 \setbool{acvSectionColorHighlight}{true}
-\renewcommand{\acvHeaderSocialSep}{\enskip\textbar\enskip}
-
-% Personal information
-% Comment out the next line for applications that require a photo-free CV.
-% \photo[rectangle,noedge,right]{assets/profile}头像照片，暂时去除
-\name{Sophie Yifei}{Wang}
-\position{Curriculum Vitae}
-\address{Beijing, China}
-
-\mobile{(+86) 182-1382-0019}
-\email{1120243123@bit.edu.cn}
-\homepage{yifeiwang0618.github.io}
-\github{YifeiWang0618}
-
-\quote{AI Agents{\enskip\cdotp\enskip}Reinforcement Learning{\enskip\cdotp\enskip}Memory \& Self-Evolution}
+\hypersetup{pdfauthor={Yifei Wang},pdftitle={Yifei Wang | Curriculum Vitae}}
 
 \begin{document}
 
-\makecvheader[C]
+\noindent
+\begin{minipage}[c]{0.45\linewidth}
+  \headerfirstnamestyle{Yifei}\enspace\headerlastnamestyle{Wang}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.36\linewidth}
+  \raggedleft\bodyfont\fontsize{10pt}{14pt}\selectfont\color{darktext}
+  Beijing, China\\
+  \href{tel:+8618213820019}{+86 182 1382 0019}\\
+  \href{mailto:1120243123@bit.edu.cn}{1120243123@bit.edu.cn}\\
+  \href{https://yifeiwang0618.github.io/}{yifeiwang0618.github.io}\\
+  \href{https://github.com/YifeiWang0618}{github.com/YifeiWang0618}
+\end{minipage}\hspace{5mm}%
+\begin{minipage}[c]{72pt}
+  \includegraphics[width=\linewidth]{../cv-cn-moderncv/moderncv-cn-assets/photo.jpeg}
+\end{minipage}\par
 
 \makecvfooter
-  {Last updated: July 2026}
-  {Sophie Yifei Wang~~~·~~~Curriculum Vitae}
+  {Last updated: December 2026}
+  {Yifei Wang~~~·~~~Curriculum Vitae}
   {\thepage}
 
 \input{resume/education.tex}

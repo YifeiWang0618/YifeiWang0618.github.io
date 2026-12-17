@@ -12,8 +12,7 @@
 \usepackage[scale=0.86]{geometry}
 
 \moderncvstyle[nosymbols]{classic}
-\moderncvcolor{orange}
-\colorlet{bodyrulecolor}{color1}
+\definecolor{color1}{HTML}{CC7C5E}
 \colorlet{bodyrulecolor}{color1}
 \colorlet{sectioncolor}{color1}
 \colorlet{subsectioncolor}{color1}
@@ -72,15 +71,7 @@
 
 \section{研究兴趣}
 
-\cvitem{自适应智能体}{
-  强化学习与长期记忆、长程交互中的学习和决策
-}
-\cvitem{模型自进化}{
-  递归学习、反馈驱动的自我改进与能力演化
-}
-\cvitem{多模态智能}{
-  多模态基础模型、智能体系统、模型可解释性及脑—模型语义对齐
-}
+\cvitem{研究方向}{大语言模型与智能体安全、智能体记忆及长程交互的可靠性。}
 
 %----------------------------------------------------------------------------------------
 % 科研经历
@@ -89,40 +80,40 @@
 \section{科研经历}
 
 \cventry
-  {2025.12--2026.05}
-  {Threader：面向对话智能体的长期记忆}
-  {清华大学科研合作}
-  {共同作者}
-  {2026 NeurIPS在投}
+  {2026.07--2026.10}
+  {TAPS：大语言模型的可控拒答}
+  {ICLR 2027 在投}
+  {\href{https://arxiv.org/abs/2610.16318}{arXiv}}
+  {\href{https://yifeiwang0618.github.io/projects/taps/}{项目主页}}
   {
     \begin{itemize}
-      \item 针对传统对话智能体压缩式记忆存在的信息丢失、高延迟和高成本问题，
-      设计并实现无损长效记忆框架Threader。
-      \item 提出“主题分割＋多视角编码＋多信号检索”范式，
-      摒弃依赖大语言模型的摘要压缩流程；
-      在对话记忆任务中实现100\%信息保留，
-      构建速度提升一个数量级，并大幅降低Token成本。
-      \item 在多个长对话记忆基准上全面超越MemGPT、Mem0等主流SOTA模型，
-      显著提升智能体的长程对话一致性与响应效率。
+      \item 将回答训练与拒答决策分开：训练时优化回答准确率，推理时通过置信度阈值控制模型何时拒答。
+    \end{itemize}
+  }
+
+\cventry
+  {2025.12--2026.05}
+  {Threader：面向对话智能体的长期记忆}
+  {ICLR 2027 在投}
+  {\href{https://arxiv.org/abs/2609.33226}{arXiv}}
+  {}
+  {
+    \begin{itemize}
+      \item 按主题组织长对话，检索时直接返回相关的原始对话轮次，避免摘要压缩造成的信息丢失。
+      \item 结合多视角编码与多信号检索，降低长对话中的词元消耗。
     \end{itemize}
   }
 
 \cventry
   {2025.09--2026.05}
-  {SAIL：脑—模型语义对齐}
-  {北京理工大学}
-  {共同作者}
-  {2026 NeurIPS在投}
+  {SAIL：脑与模型的语义对齐}
+  {ICLR 2027 在投}
+  {}
+  {}
   {
     \begin{itemize}
-      \item 针对多模态大模型（MLLM）内部表征纠缠、可解释性差的问题，
-      构建基于稀疏自编码器（SAE）的脑—模型语义对齐框架SAIL。
-      \item 通过SAE将高维视觉特征解纠缠为单语义概念原子，
-      并与人类视觉皮层fMRI信号精准匹配，
-      揭示MLLM与腹侧视觉通路的层级对应关系。
-      \item 实验表明，SAE提取的特征相较原始模型特征，
-      在人脑对齐任务上的性能提升显著，
-      为多模态模型可解释性研究提供了新的范式。
+      \item 使用稀疏自编码器从多模态模型中提取视觉概念，并与人类视觉皮层的 fMRI 信号进行对齐。
+      \item 实验发现，稀疏特征比原始模型表征更贴近人脑的视觉响应。
     \end{itemize}
   }
 
