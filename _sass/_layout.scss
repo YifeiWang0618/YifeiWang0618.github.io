@@ -29,6 +29,70 @@ body.sticky-bottom-footer {
   padding-bottom: 0;
 }
 
+// Daylight: soft washes at the margins and scattered lilac blossoms.
+html[data-theme="light"] body:is(.home-page, .projects-page, .blog-index-page) {
+  &::before,
+  &::after {
+    content: "";
+    position: fixed;
+    inset: -10vmax;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  &::before {
+    background:
+      radial-gradient(ellipse 33% 40% at 10% 24%, #c2abff47, transparent), radial-gradient(ellipse 29% 35% at 87% 15%, #ffd5bb52, transparent),
+      radial-gradient(ellipse 34% 42% at 93% 76%, #afbfff47, transparent), radial-gradient(ellipse 27% 27% at 15% 88%, #ffcee738, transparent);
+  }
+
+  &::after {
+    --flower: url("../img/cursor-lilac.svg");
+    background:
+      var(--flower) 13% 28% / 16px 16px,
+      var(--flower) 17% 33% / 7px 7px,
+      var(--flower) 10% 57% / 9px 9px,
+      var(--flower) 16% 74% / 13px 13px,
+      var(--flower) 83% 21% / 9px 9px,
+      var(--flower) 89% 42% / 17px 17px,
+      var(--flower) 86% 47% / 7px 7px,
+      var(--flower) 84% 77% / 12px 12px;
+    background-repeat: no-repeat;
+    opacity: 0.19;
+    mask-image: linear-gradient(to right, black 12%, transparent 30% 70%, black 88%);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    &::before {
+      animation: morning-light 24s ease-in-out infinite alternate;
+    }
+    &::after {
+      animation: lilac-breeze 16s ease-in-out infinite alternate;
+    }
+  }
+}
+
+@keyframes morning-light {
+  from {
+    transform: translate(-3vw, -4vh);
+  }
+  to {
+    transform: translate(4vw, 5vh) scale(1.06);
+  }
+}
+
+@keyframes lilac-breeze {
+  from {
+    transform: translate(-1vw, -5vh) rotate(-2deg);
+  }
+  50% {
+    opacity: 0.29;
+  }
+  to {
+    transform: translate(1.5vw, 5vh) rotate(2deg);
+  }
+}
+
 html[data-theme="dark"] body.home-page,
 html[data-theme="dark"] body.blog-index-page,
 html[data-theme="dark"] body.projects-page,

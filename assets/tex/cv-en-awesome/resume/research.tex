@@ -1,31 +1,37 @@
 \cvsection{Research Experience}
-
 \begin{cventries}
-
   \cventry
-    {Co-author · NeurIPS 2026 under review}
-    {Threader · Long-term Memory for Conversational Agents}
-    {Research collaboration with Tsinghua University}
+    {ICLR 2027 under review}
+    {TAPS | Strong yet Controllable LLM Abstention}
+    {\href{https://arxiv.org/abs/2610.16318}{arXiv} \enskip|\enskip \href{https://yifeiwang0618.github.io/projects/taps/}{Project}}
+    {Jul. 2026 -- Oct. 2026}
+    {
+      \begin{cvitems}
+        \item {Separated answer training from the decision to abstain. TAPS trains a language model for accuracy, then uses a confidence threshold to decide which answers to return.}
+      \end{cvitems}
+    }
+  \vspace{0.4cm}
+  \cventry
+    {ICLR 2027 under review}
+    {Threader | Long-term Memory for Conversational Agents}
+    {\href{https://arxiv.org/abs/2609.33226}{arXiv}}
     {Dec. 2025 -- May 2026}
     {
       \begin{cvitems}
-        \item {Co-developed Threader, a lossless long-term memory framework addressing information loss, latency, and cost in compression-based memory systems.}
-        \item {Introduced a topic-segmentation, multi-view encoding, and multi-signal retrieval pipeline that preserves complete conversations while improving construction and retrieval efficiency and reducing token cost.}
-        \item {Outperformed representative systems including MemGPT and Mem0 on long-conversation memory benchmarks, improving long-range consistency and response efficiency.}
+        \item {Co-developed a memory system that groups conversations by topic and retrieves original turns instead of compressing them into summaries.}
+        \item {Combined multiple views of each topic with several retrieval signals to reduce token costs on long conversations.}
       \end{cvitems}
     }
-\vspace{0.8cm} % 手动增加条目间距，数值按需调0.2~0.6cm
+  \vspace{0.4cm}
   \cventry
-    {Co-author · NeurIPS 2026 under review}
-    {SAIL · Brain--Model Semantic Alignment}
-    {Beijing Institute of Technology}
+    {ICLR 2027 under review}
+    {SAIL | Brain--Model Semantic Alignment}
+    {}
     {Sep. 2025 -- May 2026}
     {
       \begin{cvitems}
-        \item {Co-developed a sparse autoencoder (SAE) framework for aligning brain activity with interpretable representations inside multimodal foundation models.}
-        \item {Disentangled high-dimensional visual features into monosemantic concepts and matched them to fMRI signals from the human visual cortex, revealing hierarchical correspondences with the ventral visual pathway.}
-        \item {Demonstrated that SAE features outperform raw model features in brain-alignment tasks.}
+        \item {Used sparse autoencoders to isolate visual concepts in multimodal models and compared them with fMRI signals from the human visual cortex.}
+        \item {Found that sparse features aligned more closely with brain activity than the original model representations.}
       \end{cvitems}
     }
-
 \end{cventries}

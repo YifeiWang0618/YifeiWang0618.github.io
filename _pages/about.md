@@ -22,7 +22,7 @@ latest_posts:
 ---
 
 <div class="home-about">
-  <p class="home-greeting">Hi, I’m Yifei Wang (王艺霏). You can call me Sophie.</p>
+  <p class="home-greeting">Hi, I’m Yifei Wang (王艺霏). You can also call me Sophie.</p>
 
   <p>
     I’m an undergraduate in the Xu Teli Honors Program at
@@ -33,7 +33,7 @@ latest_posts:
         alt=""
         aria-hidden="true"
       >Beijing Institute of Technology</a
-    >. I study <strong>LLM and agent safety</strong> and <strong>agent memory</strong>, with a focus on how agents can stay reliable over long interactions.
+    >. I study <strong>LLM &amp; agent safety</strong> and <strong>agent memory</strong>, with a focus on how agents can stay reliable over long interactions.
   </p>
 
   <details class="beliefs">
@@ -59,7 +59,7 @@ latest_posts:
   </p>
 
   <p class="intro-links">
-    <a href="mailto:3441606266@qq.com"><i class="fa-regular fa-envelope" aria-hidden="true"></i> Get in touch</a>
+    <a href="mailto:3441606266@qq.com"><i class="fa-regular fa-envelope" aria-hidden="true"></i> Connect with me!</a>
     <a href="{{ '/assets/pdf/wang-yifei-cv-en.pdf' | relative_url }}">English CV</a>
     <a href="{{ '/assets/pdf/wang-yifei-cv.pdf' | relative_url }}">中文简历</a>
   </p>
